@@ -1,0 +1,50 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Django Oldal{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'website/css/style.css' %}">
+    <!-- extra css blokkok -->
+    {% block extra_css %}
+    {% endblock %}
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="{% url 'index' %}">About us</a></li>
+            <li><a href="{% url 'whatisit' %}">What is Saqqara</a></li>
+            <li><a href="{% url 'history' %}">History</a></li>
+            <li><a href="{% url 'necropolis' %}">Necropolis</a></li>
+            <li><a href="{% url 'publications' %}">Publications</a></li>
+
+            {% if user.is_authenticated %}
+            <li><a href="{% url 'comments_page' %}">Comments</a></li>
+            {% if user.is_staff or user.is_superuser %}
+            <li><a href="{% url 'admin_dashboard' %}">Admin</a></li>
+            {% endif %}
+
+            <li>
+                <form method="post" class="logout-form" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </li>
+            {% else %}
+            <li><a href="{% url 'custom_login' %}">Login</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <hr>
+
+    <!-- Itt jelenik meg az oldal konkrét tartalma -->
+    {% block content %}
+    {% endblock %}
+</body>
+
+</html>

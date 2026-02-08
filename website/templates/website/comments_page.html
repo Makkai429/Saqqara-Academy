@@ -1,0 +1,30 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Introduction{% endblock %}
+{% block content %}
+<h2>Send a comment</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Send</button>
+</form>
+
+<hr>
+
+<h2>Comment Section</h2>
+
+{% for comment in comments %}
+    <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+        <strong>{{ comment.user.username }}</strong> írta:
+        <br>
+        {{ comment.text }}
+        <br>
+        <small>{{ comment.created_at }}</small>
+    </div>
+{% empty %}
+    <p>There are no comments.</p>
+{% endfor %}
+
+{% endblock %}

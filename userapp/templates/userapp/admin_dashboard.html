@@ -1,0 +1,63 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Admin – Publikációk{% endblock %}
+
+{% block content %}
+
+<h1>Admin – Publikációk kezelése</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Író</th>
+            <th>Cím</th>
+            <th>Kiadó</th>
+            <th>Év</th>
+            <th>Törlés</th>
+            <th>Szerkesztés</th>
+        </tr>
+    </thead>
+    <tbody>
+        {# a mintához hasonlóan a page_obj-on iterálunk #}
+        {% for p in page_obj %}
+        <tr>
+            <td>{{ p.writer }}</td>
+            <td>{{ p.title }}</td>
+            <td>{{ p.publisher }}</td>
+            <td>{{ p.year }}</td>
+
+            <td>
+                <form method="post" action="{% url 'publication_delete' p.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Törlés</button>
+                </form>
+            </td>
+
+            <td>
+                <a href="{% url 'publication_update' p.id %}">Szerkesztés</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Nincs elérhető adat!</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Előző</a>
+    {% endif %}
+
+    <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Következő</a>
+    {% endif %}
+</div>
+
+<a href="{% url 'publication_create' %}">Új publikáció</a>
+
+{% endblock %}

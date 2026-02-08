@@ -1,0 +1,44 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Introduction{% endblock %}
+
+{%block content%}
+<h1>Publications</h1>
+<p>Welcome to our Catalog of Studies, a curated gateway to the most important scholarly works related to Saqqara and the Memphite region. This collection brings together academic books, excavation reports, journal articles, and research papers that shed light on the archaeology, history, art, and cultural significance of this remarkable ancient site.</p>
+<p>Whether you are beginning your research or deepening your expertise, this catalog is designed to guide you toward reliable, authoritative sources that support meaningful exploration of Saqqara’s past.</p>
+<table>
+    <thead>
+        <th>Writer</th>
+        <th>Title</th>
+        <th>Publisher</th>
+        <th>Year</th>
+    </thead>
+    <tbody>
+        {% for p in publications %}
+        <tr>
+            <td>{{ p.writer }}</td>
+            <td>{{ p.title }}</td>
+            <td>{{ p.publisher }}</td>
+            <td>{{ p.year }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td>No data found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Next</a>
+    {% endif %}
+
+    <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Previous</a>
+    {% endif %}
+</div>
+{%endblock%}
